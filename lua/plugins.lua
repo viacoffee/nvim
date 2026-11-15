@@ -104,8 +104,25 @@ return {
     build = ":TSUpdate",
     lazy = false,
     config = function()
+      vim.filetype.add { extension = { goose = "goose" } }
+      vim.api.nvim_create_autocmd("User", {
+        group = vim.api.nvim_create_augroup("GooseParser", { clear = true }),
+        pattern = "TSUpdate",
+        callback = function()
+          require("nvim-treesitter.parsers").goose = {
+            install_info = {
+              url = "https://github.com/aardappel/goose",
+              revision = "d92c4315eb6be2ba12fc8052ed5a44cc0cf27826",
+              location = "tree-sitter",
+              generate = true,
+              generate_from_json = false,
+              queries = "tree-sitter/queries",
+            },
+          }
+        end,
+      })
       require("nvim-treesitter").install {
-        "lua", "python", "ruby", "rust", "go", "templ", "bash", "css", "html", "json", "markdown", "sql", "vim", "vimdoc",
+        "lua", "python", "ruby", "rust", "go", "goose", "templ", "bash", "css", "html", "json", "markdown", "sql", "vim", "vimdoc",
       }
       -- start highlighting when a parser is available for the buffer
       vim.api.nvim_create_autocmd("FileType", {
