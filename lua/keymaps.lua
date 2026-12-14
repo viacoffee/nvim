@@ -61,8 +61,3 @@ map("n", "<leader>fb", t.buffers, { desc = "Find buffers" })
 -- Diagnostics
 map("n", "<leader>d", vim.diagnostic.open_float, { desc = "Show diagnostic" })
 map("n", "<leader>fd", t.diagnostics, { desc = "Find diagnostics" })
-
--- Completion menu
-map("i", "<C-Space>", function() vim.lsp.completion.get() end, { desc = "Trigger completion" })
-map("i", "<Tab>", function() return vim.fn.pumvisible() == 1 and "<C-n>" or "<Tab>" end, { expr = true })
-map("i", "<S-Tab>", function() return vim.fn.pumvisible() == 1 and "<C-p>" or "<S-Tab>" end, { expr = true })

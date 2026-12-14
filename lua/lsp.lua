@@ -5,7 +5,13 @@ vim.diagnostic.config {
   severity_sort = true,
 }
 
--- LSP navigation + native completion, set per buffer on attach
+vim.lsp.config("clangd", {
+  cmd = { "clangd", "--background-index", "--clang-tidy", "--header-insertion=never" },
+  init_options = { fallbackFlags = { "-std=c11", "-Wall", "-Wextra" } },
+})
+vim.lsp.enable "clangd"
+
+-- LSP navigation, set per buffer on attach (completion is blink.cmp, see plugins.lua)
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(ev)
     local map = function(keys, fn, desc)
@@ -20,10 +26,5 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("<leader>ca", vim.lsp.buf.code_action, "Code action")
     map("<leader>ra", vim.lsp.buf.rename, "Rename")
 
-    -- native autocompletion (no cmp plugin needed on 0.11+)
-    local client = vim.lsp.get_client_by_id(ev.data.client_id)
-    if client and client:supports_method "textDocument/completion" then
-      vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
-    end
   end,
 })

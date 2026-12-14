@@ -97,6 +97,43 @@ return {
     },
   },
 
+  -- Completion: blink.cmp (Rust fuzzy matcher, prebuilt binary via version pin).
+  -- Sources mirror nvim-cmp's lsp/path/buffer; nothing is preselected.
+  {
+    "saghen/blink.cmp",
+    version = "1.*",
+    lazy = false, -- must load before LSP clients attach so capabilities are advertised
+    config = function(_, opts)
+      require("blink.cmp").setup(opts)
+      vim.lsp.config("*", { capabilities = require("blink.cmp").get_lsp_capabilities() })
+    end,
+    opts = {
+      keymap = {
+        preset = "none",
+        ["<C-Space>"] = { "show", "hide" },
+        ["<C-e>"] = { "hide", "fallback" },
+        ["<CR>"] = { "accept", "fallback" }, -- only accepts a manually selected item
+        ["<Tab>"] = { "select_next", "fallback" },
+        ["<S-Tab>"] = { "select_prev", "fallback" },
+        ["<C-n>"] = { "select_next", "fallback" },
+        ["<C-p>"] = { "select_prev", "fallback" },
+        ["<C-f>"] = { "scroll_documentation_down", "fallback" },
+        ["<C-u>"] = { "scroll_documentation_up", "fallback" },
+      },
+      completion = {
+        list = { selection = { preselect = false, auto_insert = false } },
+        documentation = { auto_show = true, auto_show_delay_ms = 300 },
+        ghost_text = { enabled = false },
+      },
+      sources = {
+        default = { "lsp", "path", "buffer" },
+        providers = { buffer = { min_keyword_length = 3 } },
+      },
+      signature = { enabled = false },
+      fuzzy = { implementation = "prefer_rust" },
+    },
+  },
+
   -- Treesitter
   {
     "nvim-treesitter/nvim-treesitter",
